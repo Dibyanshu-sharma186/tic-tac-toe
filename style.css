@@ -1,0 +1,479 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2,
+        #f093fb
+    );
+
+    color: white;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   COMMON SCREEN
+========================= */
+
+.screen {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* =========================
+   GAME CONTAINER
+========================= */
+
+.game-container {
+    width: 100%;
+    max-width: 430px;
+
+    text-align: center;
+
+    padding: 28px 20px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.game-container h1 {
+    font-size: 2.5rem;
+
+    margin-bottom: 8px;
+}
+
+.turn {
+    font-size: 1.1rem;
+
+    font-weight: bold;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   SCOREBOARD
+========================= */
+
+.scoreboard {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.score {
+    flex: 1;
+
+    padding: 10px 5px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.score-label {
+    display: block;
+
+    font-size: 0.8rem;
+
+    margin-bottom: 4px;
+}
+
+.score-number {
+    display: block;
+
+    font-size: 1.4rem;
+
+    font-weight: bold;
+}
+
+.x-score .score-label {
+    color: #ff6b6b;
+}
+
+.o-score .score-label {
+    color: #4dabf7;
+}
+
+.draw-score .score-label {
+    color: #ffd43b;
+}
+
+
+/* =========================
+   BOARD
+========================= */
+
+.board {
+    width: 100%;
+
+    max-width: 330px;
+
+    aspect-ratio: 1 / 1;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+
+/* =========================
+   CELLS
+========================= */
+
+.cell {
+    border: none;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    color: #222;
+
+    font-size: 3rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.cell:hover {
+    background: white;
+
+    transform: scale(1.04);
+}
+
+.cell:active {
+    transform: scale(0.94);
+}
+
+
+/* X color */
+
+.cell.x {
+    color: #e63946;
+}
+
+
+/* O color */
+
+.cell.o {
+    color: #1976d2;
+}
+
+
+/* Winning cells */
+
+.cell.winner {
+    background: #ffd43b;
+
+    color: #111;
+
+    animation: winnerGlow 0.7s infinite alternate;
+}
+
+@keyframes winnerGlow {
+
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 5px #ffd43b;
+    }
+
+    to {
+        transform: scale(1.07);
+        box-shadow: 0 0 25px #ffd43b;
+    }
+}
+
+
+/* =========================
+   RESET SCORE
+========================= */
+
+.reset-score {
+    margin-top: 20px;
+
+    padding: 9px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 9px;
+
+    background: rgba(0, 0, 0, 0.2);
+
+    color: white;
+
+    font-size: 0.85rem;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.reset-score:hover {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================
+   RESULT SCREEN
+========================= */
+
+.result-screen {
+    display: none;
+}
+
+.result-container {
+    width: 100%;
+
+    max-width: 420px;
+
+    text-align: center;
+
+    padding: 40px 25px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.25);
+
+    animation: popup 0.4s ease;
+}
+
+
+/* Result Icon */
+
+.result-icon {
+    font-size: 4rem;
+
+    margin-bottom: 10px;
+
+    animation: iconPop 0.5s ease;
+}
+
+@keyframes iconPop {
+
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+.result-container h2 {
+    font-size: 2.5rem;
+
+    margin-bottom: 12px;
+}
+
+.result-container p {
+    font-size: 1.1rem;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================
+   NEW GAME BUTTON
+========================= */
+
+.new-game {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #111827;
+
+    color: white;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.new-game:hover {
+    background: #000;
+
+    transform: translateY(-2px);
+}
+
+
+/* Result Reset */
+
+.result-reset {
+    margin-top: 12px;
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 0.9rem;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.result-reset:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes popup {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    .game-container {
+        padding: 25px 15px;
+    }
+
+    .game-container h1 {
+        font-size: 2rem;
+    }
+
+    .turn {
+        font-size: 1rem;
+    }
+
+    .board {
+        max-width: 300px;
+
+        gap: 6px;
+    }
+
+    .cell {
+        font-size: 2.5rem;
+
+        border-radius: 11px;
+    }
+
+    .result-container {
+        padding: 35px 20px;
+    }
+
+    .result-icon {
+        font-size: 3.5rem;
+    }
+
+    .result-container h2 {
+        font-size: 2rem;
+    }
+}
+
+
+@media (max-width: 350px) {
+
+    .game-container h1 {
+        font-size: 1.7rem;
+    }
+
+    .board {
+        max-width: 260px;
+    }
+
+    .cell {
+        font-size: 2rem;
+    }
+
+    .score-label {
+        font-size: 0.7rem;
+    }
+
+    .score-number {
+        font-size: 1.2rem;
+    }
+
+    .result-container h2 {
+        font-size: 1.7rem;
+    }
+}
